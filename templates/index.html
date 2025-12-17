@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cholera Risk Dashboard</title>
+</head>
+<body>
+<h1>Cholera Risk Predictor - Budiriro Zones</h1>
+
+<form method="POST">
+    <h3>Enter Rainfall & Population Density per ward</h3>
+    {% for ward in wards %}
+        <fieldset>
+            <legend>{{ ward.name }} ({{ ward.zone }})</legend>
+            <label>Rainfall (mm):</label>
+            <input type="number" step="0.01" name="{{ ward.name }}_rainfall" value="{{ ward.rainfall }}" required><br>
+            <label>Population Density (per km²):</label>
+            <input type="number" step="0.01" name="{{ ward.name }}_pop_density" value="{{ ward.pop_density }}" required>
+        </fieldset><br>
+    {% endfor %}
+    <button type="submit">Predict Risk & Show Map</button>
+</form>
+
+{% if risk_results %}
+    <h2>Ward Risk Levels</h2>
+    <ul>
+        {% for ward in risk_results %}
+            <li>{{ ward.name }} ({{ ward.zone }}): <span style="color: {{ ward.color }}">{{ ward.risk }}</span>
+            <br>Rainfall: {{ ward.rainfall }} mm, Pop density: {{ ward.pop_density }}, Cases: {{ ward.cases }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if show_map %}
+    <h3>Spatial Risk Visualization</h3>
+    <iframe src="{{ url_for('static', filename='map.html') }}" width="100%" height="500" style="border:none;"></iframe>
+{% endif %}
+
+{% if roc_img %}
+    <h3>Model ROC Curve</h3>
+    <img src="{{ url_for('static', filename='roc_curve.png') }}" width="500">
+{% endif %}
+
+{% if trend_file %}
+    <h3>Ward Risk Trends Over Time</h3>
+    <img src="{{ url_for('static', filename='risk_trends.png') }}" width="700">
+{% endif %}
+
+{% if weekly_file %}
+    <h3>Weekly High-Risk Ward Counts</h3>
+    <img src="{{ url_for('static', filename='weekly_high_risk.png') }}" width="700">
+{% endif %}
+
+{% if accuracy %}
+    <h3>Model Accuracy: {{ accuracy }}</h3>
+    <h3>Confusion Matrix:</h3>
+    <pre>{{ cm }}</pre>
+{% endif %}
+
+<h3>Latest Predictions Timestamp: {{ now }}</h3>
+<a href="{{ url_for('generate_report') }}" target="_blank">Generate PDF Outbreak Report</a>
+</body>
+</html>

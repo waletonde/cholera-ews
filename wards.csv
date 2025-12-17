@@ -1,0 +1,5 @@
+name,zone,lat,lon,rainfall,pop_density,cases
+Budiriro,Zone1,-17.8536,31.0739,75,800,5
+Budiriro,Zone2,-17.8500,31.0700,60,900,3
+Budiriro,Zone3,-17.8480,31.0650,120,1100,15
+Budiriro,Zone4,-17.8450,31.0600,40,400,0

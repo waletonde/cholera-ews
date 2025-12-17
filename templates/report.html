@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cholera Outbreak Report</title>
+</head>
+<body>
+<h1>Cholera Outbreak Report - Budiriro Zones</h1>
+
+<h2>Ward Risk Levels</h2>
+<ul>
+{% for ward in risk_results %}
+    <li>{{ ward.name }} ({{ ward.zone }}): {{ ward.risk }},
+    Rainfall: {{ ward.rainfall }} mm, Pop density: {{ ward.pop_density }}, Cases: {{ ward.cases }}</li>
+{% endfor %}
+</ul>
+
+<h2>Model Evaluation</h2>
+<p>Accuracy: {{ accuracy }}</p>
+<p>Confusion Matrix: {{ cm }}</p>
+{% if roc_img %}
+    <h3>ROC Curve</h3>
+    <img src="{{ roc_img }}" width="500">
+{% endif %}
+
+{% if trend_file %}
+    <h3>Ward Risk Trends Over Time</h3>
+    <img src="{{ trend_file }}" width="700">
+{% endif %}
+
+{% if weekly_file %}
+    <h3>Weekly High-Risk Ward Counts</h3>
+    <img src="{{ weekly_file }}" width="700">
+{% endif %}
+</body>
+</html>
